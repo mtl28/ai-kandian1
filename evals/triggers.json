@@ -1,0 +1,14 @@
+{
+  "skill": "ai-kandian1",
+  "test_cases": [
+    {"input": "生成今天的AI看点视频", "should_trigger": true},
+    {"input": "根据今天的简报 docx 做一条科普加资讯的 YouTube Shorts", "should_trigger": true},
+    {"input": "用云溪配一条 AI 看点", "should_trigger": true},
+    {"input": "做今天的 AI 看点，先核对学术定义再渲染", "should_trigger": true},
+    {"input": "把简报里的上下文讲清楚，别说成知识库", "should_trigger": true},
+    {"input": "核对一下简报里的机构名和型号再出 Shorts", "should_trigger": true},
+    {"input": "第35秒画面切换再提前0.5秒", "should_trigger": true},
+    {"input": "帮我写一个普通的Word文档", "should_trigger": false},
+    {"input": "解释一下什么是上下文窗口，不要做视频", "should_trigger": false}
+  ]
+}

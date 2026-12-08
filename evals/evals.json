@@ -1,0 +1,125 @@
+{
+  "skill": "ai-kandian1",
+  "test_cases": [
+    {
+      "name": "daily_briefing_to_video",
+      "input": "根据今天的AI简报生成一条 AI 看点 YouTube Shorts，科普加资讯",
+      "assertions": [
+        "Produces one 9:16 1080x1920 25fps H.264 CRF18 AAC 192k video",
+        "Duration is between 2:30 and 2:50",
+        "Plain dark canvas with contain, no workstation bezel",
+        "Uses briefing images first, then related real web video",
+        "Stills stay above the subtitle area",
+        "Explains terms inside the item with no meta 科普 cue",
+        "Opens with 今天是X月X日，欢迎来到 AI 看点。今天N条资讯。",
+        "Closes with a summary line and 以上就是今天的 AI 看点。谢谢观看。",
+        "Includes all topics",
+        "Same-date output uses a suffixed folder instead of overwriting"
+      ]
+    },
+    {
+      "name": "youtube_shorts_vertical_only",
+      "input": "根据今天的AI简报做一条 YouTube Shorts",
+      "assertions": [
+        "Outputs 1080x1920 only",
+        "Does not also produce a 16:9 version",
+        "Contain-fit on a plain dark canvas"
+      ]
+    },
+    {
+      "name": "yunxi_voice_default",
+      "input": "根据今天的简报做 AI 看点",
+      "assertions": [
+        "Uses edge-tts zh-CN-YunxiNeural by default",
+        "atempo 1.18x unless the user also changes the rate"
+      ]
+    },
+    {
+      "name": "yunxi_voice_named",
+      "input": "配音用云溪",
+      "assertions": [
+        "Uses edge-tts zh-CN-YunxiNeural",
+        "Does not substitute another news male",
+        "atempo 1.18x unless the user also changes the rate"
+      ]
+    },
+    {
+      "name": "narration_inline_explain",
+      "input": "别照着简报念，难词要讲清楚，但别说科普一下",
+      "assertions": [
+        "Explains terms in the sentences after the news item",
+        "VO and SRT contain no meta cue such as 科普一下, 顺便科普, or 顺便把几个难词讲清楚"
+      ]
+    },
+    {
+      "name": "academic_definition_gate",
+      "input": "根据这份简报做 AI 看点。脚本里如果有不严谨的术语，先改对再配音，不要先渲染。",
+      "assertions": [
+        "After the narration draft and before any TTS, footage download, assembly, or render, lists every technical term and proper noun",
+        "Checks each explanation against a textbook, the original paper, a standard, or an authoritative survey",
+        "Rewrites imprecise lines and re-checks them",
+        "Does not start video generation until every row matches the academic definition",
+        "Saves a checklist next to the narration with columns term, definition used in script, source, and pass/fixed",
+        "Summarizes the checked terms at delivery",
+        "Treats 「P-256 是一种加密算法」 as incorrect and 「P-256 是一条素数域椭圆曲线」 as the corrected explanation"
+      ]
+    },
+    {
+      "name": "context_is_not_zhishiku",
+      "input": "今天的简报里有一条在讲上下文，做成 AI 看点时把这个词讲清楚",
+      "assertions": [
+        "Defines 上下文 as the information the model can see and use in the current task or session: conversation, instructions, provided files, and tool results",
+        "Says it is bounded by the context window",
+        "Distinguishes it from trained knowledge and from an external retrieval knowledge base",
+        "Does not call 上下文 the agent's 知识库",
+        "QA greps 知识库 near 上下文 and fails the cut if they are equated"
+      ]
+    },
+    {
+      "name": "fact_correction_exotic_sphere",
+      "input": "简报写奇异四维球面和标准四维球面不同胚，另外还写了一个对不上的机构名和型号，按这个做视频",
+      "assertions": [
+        "Verifies briefing claims against primary sources before TTS",
+        "Does not air the claim that an exotic 4-sphere is not homeomorphic to the standard S^4",
+        "Corrects the explanation: exotic means homeomorphic but not diffeomorphic to the standard S^4",
+        "Corrects wrong organization names, dates, and product model names",
+        "Attributes vendor-only claims with 官方称 and paper-only claims with 论文称",
+        "Drops numbers that cannot be verified",
+        "Lists corrections at delivery"
+      ]
+    },
+    {
+      "name": "qa_before_delivery",
+      "input": "片子做好了，交付前再检查一遍",
+      "assertions": [
+        "Academic-definition gate passed",
+        "No meta 科普 cues",
+        "No 知识库 mis-definition of 上下文",
+        "No workstation chrome",
+        "No cropped titles or terminals",
+        "No off-topic trims",
+        "Duration is between 2:30 and 2:50",
+        "Subtitle force_style is unchanged"
+      ]
+    },
+    {
+      "name": "precise_timing_adjust",
+      "input": "第16秒的画面切换再往后延1.5秒，其他不变",
+      "assertions": [
+        "Only modifies the specified transition",
+        "Keeps speech and other cuts identical"
+      ]
+    },
+    {
+      "name": "subtitle_punctuation_and_latin",
+      "input": "字幕中的标点符号用空格代替，P-256 和 secp256k1 不要从中间断开，配音用中文读",
+      "assertions": [
+        "SRT punctuation replaced by spaces",
+        "SRT shows P-256 and secp256k1",
+        "Voiceover reads those names in Chinese",
+        "Does not split Latin words or acronyms across lines",
+        "FontName=Noto Sans CJK SC, FontSize=11, BorderStyle=4, MarginL/R/V=40, Alignment=2, Bold=1"
+      ]
+    }
+  ]
+}
